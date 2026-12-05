@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <link rel="icon" type="image/x-icon" href="assets/img/favicon-rmdev.ico">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#25D366">
     <title>Dnotas</title>
 
     <!--CSS-->
@@ -19,10 +21,19 @@
     <script
     type="text/javascript"
     src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"
+    onerror="console.error('EmailJS failed to load');"
   ></script>
   <script type="text/javascript">
     (function () {
-      emailjs.init("uo_Onfu0kyVHL2TtF");
+      try {
+        if (typeof emailjs !== 'undefined') {
+          emailjs.init("uo_Onfu0kyVHL2TtF");
+        } else {
+          console.error('EmailJS not loaded - contact form may not work');
+        }
+      } catch (error) {
+        console.error('Failed to initialize EmailJS:', error);
+      }
     })();
   </script>
  <!--EmailJS-->
@@ -30,10 +41,10 @@
  
     <!--Bootstrap Icons-->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
-        integrity="sha384-4LISF5TTJX/fLmGSxO53rV4miRxdg84mZsxmO8Rx5jGtp/LbrixFETvWa5a6sESd" crossorigin="anonymous">
+        integrity="sha384-4LISF5TTJX/fLmGSxO53rV4miRxdg84mZsxmO8Rx5jGtp/LbrixFETvWa5a6sESd" crossorigin="anonymous" onerror="this.remove();">
 
     <!-- AOS -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" onerror="this.remove();" />
     
 </head>
 
@@ -340,13 +351,13 @@
                         
                         <form class="form">
                             <label for="name"></label>
-                            <input type="text"  id="name" requiredrequired placeholder="Nome*"> <!-- Correspondente ao {{name}} no template -->
+                            <input type="text"  id="name" required placeholder="Nome*"> <!-- Correspondente ao {{name}} no template -->
                             
                             <label for="phone"></label>
-                            <input type="text"  id="phone" required required placeholder="WhatsApp*"> <!-- Correspondente ao {{phone}} no template -->
+                            <input type="text"  id="phone" required placeholder="WhatsApp*"> <!-- Correspondente ao {{phone}} no template -->
                             
                             <label for="email"></label>
-                            <input type="email"  id="email" required required placeholder="E-mail*"> <!-- Correspondente ao {{email}} no template -->
+                            <input type="email"  id="email" required placeholder="E-mail*"> <!-- Correspondente ao {{email}} no template -->
                             
                             <label for="company"></label>
                             <input type="text"  id="subject" required placeholder="Empresa (Opcional)"> <!-- Correspondente ao {{subject}} no template -->
@@ -400,20 +411,23 @@
 
     </div>
 
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js" onerror="console.warn('jQuery failed to load');"></script>
 
     <!-- AOS -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" onerror="console.warn('AOS library failed to load');"></script>
 
     <!-- Inicialização do AOS -->
     <script>
-        AOS.init();
+        if (typeof AOS !== 'undefined') {
+            AOS.init();
+        } else {
+            console.warn('AOS library not available - animations disabled');
+        }
     </script>
 
     <!--JavaScript-->
     <script src="assets/js/header.js"></script>
    <!-- <script src="assets/js/actionButton.js"></script>-->
-    <script src="assets/js/menu.js"></script>
     <script src="assets/js/slideSobre.js"></script>
     <script src="assets/js/slidePortfolio.js"></script>
     <script>

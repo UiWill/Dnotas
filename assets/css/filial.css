@@ -1,0 +1,167 @@
+/* Ajustes exclusivos da página filial.html — não afeta o site principal */
+
+/* ---------- Hero: CTA e linha de confiança ---------- */
+.hero-trust {
+    color: var(--color-gray2);
+    font-family: var(--font-pequena);
+    font-size: clamp(0.95rem, 1vw + 0.7rem, 1.1rem);
+}
+
+/* ---------- Planos: cabeçalho da seção ---------- */
+.fp-heading {
+    font-family: var(--font-grande);
+    font-weight: 300;
+    font-size: clamp(1.8rem, 3vw + 1rem, 3rem);
+    color: var(--color-white);
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* ---------- Planos: grade de cartões ---------- */
+.fp-plans {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    align-items: stretch;
+}
+
+.fp-card {
+    background: #141716;
+    border: 1px solid hsla(0, 0%, 100%, 0.12);
+    border-radius: 20px;
+    padding: 2.5rem 2rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    color: var(--color-white);
+    position: relative;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.fp-card:hover {
+    border-color: hsla(0, 0%, 100%, 0.3);
+    transform: translateY(-6px);
+}
+
+.fp-card.fp-highlight {
+    border-color: var(--color-destaque1);
+    background: #14181f;
+}
+
+.fp-badge {
+    position: absolute;
+    top: -14px;
+    left: 2rem;
+    background: var(--color-destaque1);
+    color: #06101f;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 0.35rem 0.9rem;
+    border-radius: 50px;
+    font-family: var(--font-pequena);
+}
+
+.fp-plan-name {
+    font-family: var(--font-grande);
+    font-size: 1.5rem;
+    font-weight: 500;
+}
+
+.fp-plan-desc {
+    color: var(--color-gray2);
+    font-size: 0.95rem;
+    line-height: 1.4;
+    margin-top: -1rem;
+}
+
+.fp-price {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+}
+
+.fp-price-value {
+    font-family: var(--font-grande);
+    font-size: 2.6rem;
+    font-weight: 600;
+}
+
+.fp-price-period {
+    color: var(--color-gray2);
+    font-size: 1rem;
+}
+
+.fp-features {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    flex-grow: 1;
+}
+
+.fp-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    color: var(--color-gray2);
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.fp-features li::before {
+    content: '✓';
+    color: var(--color-destaque2);
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.fp-setup {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1rem;
+    border-top: 1px solid hsla(0, 0%, 100%, 0.12);
+    font-size: 0.95rem;
+    color: var(--color-gray2);
+}
+
+.fp-setup strong {
+    color: var(--color-white);
+    font-family: var(--font-grande);
+    font-size: 1.1rem;
+}
+
+.fp-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    width: 100%;
+    padding: 0.9rem 1rem;
+    border-radius: 50px;
+    background: #25D366;
+    color: #06210f;
+    font-family: var(--font-pequena);
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.fp-cta i {
+    font-size: 1.2rem;
+}
+
+.fp-cta:hover {
+    background: #1ebd59;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+    .fp-card {
+        padding: 2.5rem 1.5rem 1.5rem;
+    }
+}

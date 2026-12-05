@@ -1,0 +1,22 @@
+{
+  "name": "Dnotas - Serviço de Emissão de Notas Fiscais",
+  "short_name": "Dnotas",
+  "description": "Serviço completo de emissão de notas fiscais (NF-e, NFC-e, NFS-e)",
+  "version": "12",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#25D366",
+  "background_color": "#ffffff",
+  "categories": ["business", "finance"],
+  "icons": [
+    {
+      "src": "assets/img/favicon-rmdev.ico",
+      "sizes": "16x16 32x32 48x48",
+      "type": "image/x-icon"
+    }
+  ],
+  "lang": "pt-BR",
+  "scope": "/",
+  "prefer_related_applications": false
+}
