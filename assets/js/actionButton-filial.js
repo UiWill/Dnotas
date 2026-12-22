@@ -78,6 +78,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Ação ao clicar no botão do WhatsApp
     whatsappButton.addEventListener('click', function () {
-        window.location.href = 'https://wa.me/5537991470016';
+        window.location.href = 'https://wa.me/5531982639388';
     });
 });
